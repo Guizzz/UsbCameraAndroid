@@ -1,30 +1,30 @@
 # UsbCameraAndroid
 
-Applicazione Android di esempio per usare una webcam USB compatibile UVC (USB Video
-Class) su dispositivi Android. Il progetto mostra il collegamento della fotocamera
-tramite USB, l'anteprima a schermo intero e la cattura di una fotografia PNG.
+Example Android application for using a UVC (USB Video Class) compatible USB webcam
+on Android devices. The project demonstrates connecting the camera through USB,
+displaying a full-screen preview, and capturing a PNG photograph.
 
-Il progetto è basato sulle librerie `UVCCamera`, `libusb`, `libuvc` e sui moduli
-Java comuni Serenegiant inclusi nel repository.
+The project is based on the `UVCCamera`, `libusb`, and `libuvc` libraries and the
+Serenegiant common Java modules included in the repository.
 
-## Funzionalità
+## Features
 
-- rilevamento automatico delle periferiche USB compatibili;
-- richiesta del permesso Android per accedere alla fotocamera USB;
-- anteprima MJPEG a 1920x1080;
-- acquisizione di immagini PNG;
-- interfaccia in modalità landscape;
-- chiusura automatica dell'app dopo 60 secondi dall'avvio;
-- feedback sonoro al momento dello scatto.
+- automatic detection of compatible USB devices;
+- Android permission request for accessing the USB camera;
+- 1920x1080 MJPEG preview;
+- PNG image capture;
+- landscape interface;
+- automatic app exit 60 seconds after launch;
+- shutter sound when taking a picture.
 
-Le immagini vengono salvate nella cartella pubblica `DCIM/USBCamera` con nome basato
-sulla data e sull'ora.
+Images are saved in the public `DCIM/USBCamera` directory with a name based on the
+date and time.
 
-## Requisiti
+## Requirements
 
-- dispositivo Android con supporto USB On-The-Go (OTG);
-- webcam USB compatibile UVC;
-- cavo o adattatore OTG, se necessario;
+- Android device with USB On-The-Go (OTG) support;
+- UVC-compatible USB webcam;
+- OTG cable or adapter, if required;
 - Android Studio;
 - Android SDK 28;
 - Build Tools 29.0.2;
@@ -32,81 +32,81 @@ sulla data e sull'ora.
 - JDK 8;
 - Gradle Wrapper 6.5.
 
-Le librerie native sono compilate per le architetture `armeabi-v7a` e `x86`.
+The native libraries are compiled for the `armeabi-v7a` and `x86` architectures.
 
-> Il progetto usa strumenti Android e dipendenze del 2021. Potrebbe essere necessario
-> aggiornare Android Gradle Plugin, Gradle, SDK, NDK e API di permessi/storage per
-> usare il progetto con le versioni moderne di Android e Android Studio.
+> The project uses Android tools and dependencies from 2021. You may need to update
+> the Android Gradle Plugin, Gradle, SDK, NDK, and permission/storage APIs to use the
+> project with modern Android and Android Studio releases.
 
-## Compilazione
+## Build
 
-1. Aprire il repository come progetto Android Studio.
-2. Installare Android SDK 28, Build Tools 29.0.2 e NDK 14.1.3816874.
-3. Creare un file `local.properties` nella radice del progetto:
+1. Open the repository as an Android Studio project.
+2. Install Android SDK 28, Build Tools 29.0.2, and NDK 14.1.3816874.
+3. Create a `local.properties` file at the project root:
 
    ```properties
-   sdk.dir=/percorso/android-sdk
-   ndk.dir=/percorso/android-ndk-r14b
+   sdk.dir=/path/to/android-sdk
+   ndk.dir=/path/to/android-ndk-r14b
    ```
 
-   Esempio su Linux/macOS:
+   Example for Linux/macOS:
 
    ```properties
    sdk.dir=/home/user/Android/Sdk
    ndk.dir=/home/user/Android/Sdk/ndk/14.1.3816874
    ```
 
-4. Compilare il modulo applicazione:
+4. Build the application module:
 
    ```bash
    ./gradlew assembleDebug
    ```
 
-   Su Windows usare:
+   On Windows, use:
 
    ```powershell
    .\gradlew.bat assembleDebug
    ```
 
-L'APK viene generato in `app/build/outputs/apk/debug/`.
+The APK is generated in `app/build/outputs/apk/debug/`.
 
-Per compilare da zero le librerie native JNI, il wrapper Gradle avvia automaticamente
-il task `ndkBuild` del modulo `libuvccamera`.
+To compile the JNI native libraries from scratch, the Gradle wrapper automatically
+runs the `ndkBuild` task from the `libuvccamera` module.
 
-## Utilizzo
+## Usage
 
-1. Collegare la webcam al dispositivo Android tramite OTG.
-2. Avviare l'applicazione.
-3. Selezionare la fotocamera USB nella finestra di scelta mostrata all'avvio.
-4. Concedere il permesso USB richiesto dal sistema.
-5. Allineare il documento con il riquadro centrale.
-6. Premere il pulsante della fotocamera per acquisire l'immagine.
+1. Connect the webcam to the Android device through OTG.
+2. Launch the application.
+3. Select the USB camera in the chooser displayed at startup.
+4. Grant the USB permission requested by the system.
+5. Align the document with the central frame.
+6. Press the camera button to capture the image.
 
-Al primo scatto viene richiesto anche il permesso di scrittura sulla memoria esterna.
-L'app si chiude automaticamente circa 60 secondi dopo l'apertura e circa 800 ms dopo
-lo scatto.
+The first capture also requests permission to write to external storage.
+The app automatically closes about 60 seconds after launch and about 800 ms after
+capturing a picture.
 
-## Struttura del progetto
+## Project Structure
 
 ```text
-app/                 Applicazione Android e MainActivity
-libuvccamera/        Wrapper Java/JNI per UVC, libusb e libuvc
-usbCameraCommon/     Handler camera, widget di anteprima ed encoder comuni
-gradle/wrapper/      Wrapper Gradle
+app/                 Android application and MainActivity
+libuvccamera/        Java/JNI wrapper for UVC, libusb, and libuvc
+usbCameraCommon/     Camera handler, preview widget, and common encoders
+gradle/wrapper/      Gradle wrapper
 ```
 
-Componenti principali:
+Main components:
 
-- `app/src/main/java/com/example/provacameranativa/MainActivity.java`: gestione del
-  ciclo di vita, USB, anteprima e cattura.
-- `app/src/main/res/layout/activity_main.xml`: layout dell'anteprima e dei controlli.
+- `app/src/main/java/com/example/provacameranativa/MainActivity.java`: lifecycle,
+  USB, preview, and capture handling.
+- `app/src/main/res/layout/activity_main.xml`: preview and control layout.
 - `usbCameraCommon/src/main/java/com/serenegiant/usbcameracommon/UVCCameraHandler.java`:
-  astrazione Java per la fotocamera e l'acquisizione.
-- `libuvccamera/src/main/jni/`: codice nativo e configurazioni NDK.
+  Java abstraction for the camera and image capture.
+- `libuvccamera/src/main/jni/`: native code and NDK configuration.
 
-## Configurazione della risoluzione
+## Resolution Configuration
 
-La risoluzione di anteprima predefinita è configurata in `MainActivity`:
+The default preview resolution is configured in `MainActivity`:
 
 ```java
 private static final int PREVIEW_WIDTH = 1920;
@@ -114,22 +114,22 @@ private static final int PREVIEW_HEIGHT = 1080;
 private static final int PREVIEW_MODE = 1;
 ```
 
-`PREVIEW_MODE` usa il formato MJPEG quando vale `1`; usare `0` per YUYV. Entrambi i
-formati devono essere supportati dalla fotocamera.
+`PREVIEW_MODE` uses MJPEG format when set to `1`; use `0` for YUYV. Both formats
+must be supported by the camera.
 
-## Note sulla compatibilità
+## Compatibility Notes
 
-- Android può applicare restrizioni diverse alle operazioni di scrittura esterna
-  a seconda della versione del sistema e del target SDK.
-- Una webcam potrebbe non supportare 1920x1080 oppure MJPEG: in tal caso modificare
-  risoluzione e formato nel codice.
-- `MainActivity` imposta il timeout di uscita a 60 secondi e disabilita alcune
-  indicazioni UI dopo l'avvio.
-- `DEBUG` è impostato a `true` e può essere disattivato per una build di rilascio.
+- Android may apply different restrictions to external storage writes depending on
+  the system version and target SDK.
+- A webcam may not support 1920x1080 or MJPEG. In that case, change the resolution
+  and format in the code.
+- `MainActivity` sets the exit timeout to 60 seconds and hides some UI indicators
+  after startup.
+- `DEBUG` is set to `true` and can be disabled for a release build.
 
-## Licenze
+## Licenses
 
-Alcuni componenti sono forniti dalla libreria UVCCamera originale con licenza Apache
-2.0. `libjpeg-turbo`, `libusb`, `libuvc` e gli altri componenti nativi inclusi possono
-avere licenze proprie: consultare i file `LICENSE` e i README presenti nelle rispettive
-cartelle prima di redistribuire l'applicazione.
+Some components are provided by the original UVCCamera library under the Apache 2.0
+license. `libjpeg-turbo`, `libusb`, `libuvc`, and the other native components included
+in this repository may have their own licenses. Consult the `LICENSE` and README files
+in their respective directories before redistributing the application.
